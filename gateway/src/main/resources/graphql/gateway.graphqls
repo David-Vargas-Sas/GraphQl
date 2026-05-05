@@ -1,0 +1,30 @@
+type Company {
+  id: ID!
+  name: String!
+  nit: String!
+  address: String
+  phone: String
+  email: String
+  active: Boolean!
+  users: [User!]!
+}
+
+type User {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  email: String!
+  username: String!
+  phone: String
+  companyId: ID
+  role: String!
+  active: Boolean!
+}
+
+type Query {
+  companies: [Company!]!
+  companyById(id: ID!): Company!
+  users: [User!]!
+  userById(id: ID!): User!
+  usersByCompanyId(companyId: ID!): [User!]!
+}

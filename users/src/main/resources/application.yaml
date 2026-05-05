@@ -1,0 +1,19 @@
+server:
+  port: 9091
+
+spring:
+  application:
+    name: users
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sgdea_users
+    username: postgres
+    password: Tecs2026*
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true

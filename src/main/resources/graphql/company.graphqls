@@ -1,0 +1,44 @@
+type Company {
+  id: ID!
+  name: String!
+  nit: String!
+  address: String
+  phone: String
+  email: String
+  logoFileName: String
+  logoContentType: String
+  logoSize: Int
+  active: Boolean!
+  createdAt: String
+  updatedAt: String
+}
+
+input CompanyCreateInput {
+  name: String!
+  nit: String!
+  address: String
+  phone: String
+  email: String
+  active: Boolean
+}
+
+input CompanyUpdateInput {
+  name: String!
+  nit: String!
+  address: String
+  phone: String
+  email: String
+  active: Boolean
+}
+
+type Query {
+  companies: [Company!]!
+  companyById(id: ID!): Company!
+}
+
+type Mutation {
+  createCompany(input: CompanyCreateInput!): Company!
+  updateCompany(id: ID!, input: CompanyUpdateInput!): Company!
+  toggleCompanyStatus(id: ID!): String!
+  deleteCompany(id: ID!): Boolean!
+}

@@ -1,0 +1,48 @@
+type User {
+  id: ID!
+  firstName: String!
+  lastName: String!
+  email: String!
+  username: String!
+  phone: String
+  companyId: ID
+  role: String!
+  active: Boolean!
+  createdAt: String
+  updatedAt: String
+}
+
+input UserCreateInput {
+  firstName: String!
+  lastName: String!
+  email: String!
+  username: String!
+  phone: String
+  companyId: ID
+  role: String!
+  active: Boolean
+}
+
+input UserUpdateInput {
+  firstName: String!
+  lastName: String!
+  email: String!
+  username: String!
+  phone: String
+  companyId: ID
+  role: String!
+  active: Boolean
+}
+
+type Query {
+  users: [User!]!
+  userById(id: ID!): User!
+  usersByCompanyId(companyId: ID!): [User!]!
+}
+
+type Mutation {
+  createUser(input: UserCreateInput!): User!
+  updateUser(id: ID!, input: UserUpdateInput!): User!
+  toggleUserStatus(id: ID!): String!
+  deleteUser(id: ID!): Boolean!
+}
